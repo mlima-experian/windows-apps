@@ -1,0 +1,33 @@
+{
+    "version": "0.3.16",
+    "description": "Fast, memory-safe, multi-threaded desktop archive manager built in Rust and Tauri v2",
+    "homepage": "https://sujalx77.github.io/Rustyrar",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Sujalx77/Rustyrar/releases/download/v0.3.16/RustyRAR-v0.3.16-windows-x64-setup.exe",
+            "hash": "dc1fbd90588eebaa516a32dc19d66948e63388ecff44bff71a6913817dc12172"
+        }
+    },
+    "depends": "extras/winrar",
+    "installer": {
+        "script": [
+            "Move-Item -Path \"$dir\\RustyRAR-v*-windows-x64-setup.exe\" -Destination \"$dir\\setup.exe\"",
+            "Start-Process \"$dir\\setup.exe\" -ArgumentList '/S' -Wait | Out-Null",
+            "Remove-Item \"$dir\\setup.exe\""
+        ]
+    },
+    "uninstaller": {
+        "script": "Start-Process \"$([System.Environment]::GetFolderPath('LocalApplicationData'))\\Programs\\RustyRAR\\Uninstall.exe\" -ArgumentList '/S' -Wait | Out-Null"
+    },
+    "checkver": {
+        "github": "https://github.com/Sujalx77/Rustyrar"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Sujalx77/Rustyrar/releases/download/v$version/RustyRAR-v$version-windows-x64-setup.exe"
+            }
+        }
+    }
+}
